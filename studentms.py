@@ -85,6 +85,29 @@ def open_reg_win():
        fg="white", command=register).pack(pady=10)
 
 
+def login():
+
+    uname = entry_login_uname.get()
+    password = entry_login_pass.get()
+
+    if uname == "" or password == "":
+        messagebox.showerror("Error", "All fields are required.")
+        return 
+    
+    try:
+        with open("users.txt", "r") as file:
+            for line in file:
+                stored_uname, stored_email, stored_pass = line.strip().split(", ")
+                if uname == stored_uname and password == stored_pass:
+                    messagebox.showinfo("Success", "Login Successful!")
+                    open_home_win(uname)
+                    return
+                
+        messagebox.showerror("Error", "Invalid Username or Password.")
+
+    except FileNotFoundError:
+        messagebox.showerror("Error", "No Data Found")
+
 # LOG IN PAGE
 
 root = Tk()
