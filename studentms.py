@@ -100,7 +100,7 @@ def login():
                 stored_uname, stored_email, stored_pass = line.strip().split(", ")
                 if uname == stored_uname and password == stored_pass:
                     messagebox.showinfo("Success", "Login Successful!")
-                    open_home_win(uname)
+                    open_reg_win(uname)
                     return
                 
         messagebox.showerror("Error", "Invalid Username or Password.")
@@ -127,10 +127,10 @@ entry_login_pass = Entry(root, width=30, show="*")
 entry_login_pass.pack()
 
 Button(root, text="Login", width=15, bg="green",
-       fg="white", command="").pack(pady=10)
+       fg="white", command="login").pack(pady=10)
 
 Button(root, text="Register", width=15, bg="blue",
-       fg="white", command="").pack()
+       fg="white", command="open_reg_win").pack()
 
 
 root.mainloop()
